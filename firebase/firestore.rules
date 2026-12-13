@@ -1,0 +1,229 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- HELPER FUNCTIONS ----------
+    function isSignedIn() {
+      return request.auth != null && request.auth.uid != null;
+    }
+
+    function isOwnerUser(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function memberPath(homeId, uid) {
+      return /databases/$(database)/documents/homes/$(homeId)/members/$(uid);
+    }
+
+    function isActiveHomeMember(homeId) {
+      return isSignedIn()
+        && exists(memberPath(homeId, request.auth.uid))
+        && get(memberPath(homeId, request.auth.uid)).data.invitationStatus == 'ACCEPTED';
+    }
+
+    function memberRole(homeId) {
+      return get(memberPath(homeId, request.auth.uid)).data.role;
+    }
+
+    function isHomeOwner(homeId) {
+      return isActiveHomeMember(homeId) && memberRole(homeId) == 'OWNER';
+    }
+
+    function isFamilyOrOwner(homeId) {
+      return isActiveHomeMember(homeId)
+        && memberRole(homeId) in ['OWNER', 'FAMILY_MEMBER'];
+    }
+
+    function hasPermission(homeId, permKey) {
+      return isHomeOwner(homeId)
+        || (isActiveHomeMember(homeId)
+            && get(memberPath(homeId, request.auth.uid)).data.permissions[permKey] == true);
+    }
+
+    function isValidUserCreate(userId) {
+      return isOwnerUser(userId)
+        && request.resource.data.uid == userId
+        && request.resource.data.email is string
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.accountStatus == 'ACTIVE';
+    }
+
+    function isValidUserUpdate(userId) {
+      return isOwnerUser(userId)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.accountStatus in ['ACTIVE', 'DELETION_REQUESTED'];
+    }
+
+    // ---------- USERS COLLECTION ----------
+    match /users/{userId} {
+      allow read: if isOwnerUser(userId);
+      allow create: if isValidUserCreate(userId);
+      allow update: if isValidUserUpdate(userId);
+      allow delete: if isOwnerUser(userId);
+
+      // Device FCM tokens
+      match /deviceTokens/{tokenId} {
+        allow read, write: if isOwnerUser(userId);
+      }
+
+      // Notification preferences
+      match /preferences/{prefId} {
+        allow read, write: if isOwnerUser(userId);
+      }
+    }
+
+    // ---------- HOMES MULTI-TENANT BOUNDARY ----------
+    match /homes/{homeId} {
+      allow read: if isActiveHomeMember(homeId);
+      allow create: if isSignedIn()
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.homeId == homeId
+        && request.resource.data.homeName is string
+        && request.resource.data.homeName.size() >= 2;
+      // Prevent unauthorized ownership transfer on client update
+      allow update: if isHomeOwner(homeId)
+        && request.resource.data.ownerId == resource.data.ownerId;
+      allow delete: if isHomeOwner(homeId);
+
+      // Members subcollection (prevent self role escalation)
+      match /members/{memberId} {
+        allow read: if isActiveHomeMember(homeId) || isOwnerUser(memberId);
+        // Owner can add members; initial creator can bootstrap own OWNER record
+        allow create: if (isHomeOwner(homeId) && request.resource.data.userId == memberId)
+          || (isOwnerUser(memberId)
+              && getAfter(/databases/$(database)/documents/homes/$(homeId)).data.ownerId == request.auth.uid
+              && request.resource.data.role == 'OWNER'
+              && request.resource.data.invitationStatus == 'ACCEPTED');
+        // Owner manages other members; user cannot escalate own role
+        allow update: if (isHomeOwner(homeId)
+              && memberId != request.auth.uid
+              && request.resource.data.role != 'OWNER')
+          || (isOwnerUser(memberId)
+              && resource.data.invitationStatus == 'PENDING'
+              && request.resource.data.invitationStatus == 'ACCEPTED'
+              && request.resource.data.role == resource.data.role
+              && request.resource.data.permissions == resource.data.permissions);
+        allow delete: if isHomeOwner(homeId) && memberId != request.auth.uid;
+      }
+
+      // Floors & Rooms
+      match /floors/{floorId} {
+        allow read: if isActiveHomeMember(homeId);
+        allow write: if isHomeOwner(homeId);
+      }
+      match /rooms/{roomId} {
+        allow read: if isActiveHomeMember(homeId);
+        allow write: if isHomeOwner(homeId);
+      }
+
+      // Assets
+      match /assets/{assetId} {
+        allow read: if isActiveHomeMember(homeId);
+        allow create, update: if hasPermission(homeId, 'canManageAssets');
+        allow delete: if isHomeOwner(homeId);
+      }
+
+      // Electricity Meters, Readings & Bills
+      match /meters/{meterId} {
+        allow read: if isActiveHomeMember(homeId);
+        allow write: if hasPermission(homeId, 'canManageElectricity');
+
+        match /readings/{readingId} {
+          allow read: if isActiveHomeMember(homeId);
+          allow create, update: if hasPermission(homeId, 'canAddElectricityReadings');
+          allow delete: if isHomeOwner(homeId);
+        }
+      }
+      match /electricityBills/{billId} {
+        allow read: if hasPermission(homeId, 'canViewFinancials');
+        allow write: if hasPermission(homeId, 'canManageElectricity');
+      }
+
+      // Appliances
+      match /appliances/{applianceId} {
+        allow read: if isActiveHomeMember(homeId);
+        allow create, update: if hasPermission(homeId, 'canManageAssets');
+        allow delete: if isHomeOwner(homeId);
+      }
+
+      // Maintenance
+      match /maintenance/{maintenanceId} {
+        allow read: if isActiveHomeMember(homeId);
+        allow create, update: if hasPermission(homeId, 'canManageMaintenance');
+        allow delete: if isHomeOwner(homeId);
+      }
+
+      // Repairs (Caretaker/Staff can report & update assigned)
+      match /repairs/{repairId} {
+        allow read: if isActiveHomeMember(homeId);
+        allow create: if isActiveHomeMember(homeId) && memberRole(homeId) != 'VIEWER';
+        allow update: if hasPermission(homeId, 'canManageRepairs')
+          || (memberRole(homeId) == 'CARETAKER' && resource.data.reportedBy == request.auth.uid);
+        allow delete: if isHomeOwner(homeId);
+      }
+
+      // Tasks
+      match /tasks/{taskId} {
+        allow read: if isActiveHomeMember(homeId);
+        allow create: if isFamilyOrOwner(homeId);
+        allow update: if isFamilyOrOwner(homeId)
+          || (isActiveHomeMember(homeId) && resource.data.assignedTo == request.auth.uid);
+        allow delete: if isHomeOwner(homeId);
+      }
+
+      // Expenses (Financial privacy)
+      match /expenses/{expenseId} {
+        allow read: if hasPermission(homeId, 'canViewFinancials');
+        allow create, update: if hasPermission(homeId, 'canManageExpenses');
+        allow delete: if isHomeOwner(homeId);
+      }
+
+      // Documents
+      match /documents/{documentId} {
+        allow read: if isActiveHomeMember(homeId);
+        allow create: if hasPermission(homeId, 'canUploadDocuments');
+        allow update, delete: if isHomeOwner(homeId)
+          || (hasPermission(homeId, 'canUploadDocuments') && resource.data.uploadedBy == request.auth.uid);
+      }
+
+      // Notifications
+      match /notifications/{notificationId} {
+        allow read: if isActiveHomeMember(homeId) && resource.data.recipientId == request.auth.uid;
+        allow update: if isActiveHomeMember(homeId)
+          && resource.data.recipientId == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isRead']);
+        allow create, delete: if false; // Managed by trusted Cloud Functions
+      }
+
+      // Immutable Activity Logs
+      match /activityLogs/{logId} {
+        allow read: if isActiveHomeMember(homeId);
+        allow create: if isActiveHomeMember(homeId)
+          && request.resource.data.userId == request.auth.uid;
+        allow update, delete: if false;
+      }
+    }
+
+    // ---------- HOME INVITATIONS ----------
+    match /invitations/{invitationId} {
+      allow read: if isSignedIn()
+        && (resource.data.invitedBy == request.auth.uid
+            || resource.data.inviteeEmail == request.auth.token.email);
+      allow create: if isSignedIn()
+        && isHomeOwner(request.resource.data.homeId)
+        && request.resource.data.invitedBy == request.auth.uid;
+      allow update: if isSignedIn()
+        && (resource.data.invitedBy == request.auth.uid
+            || resource.data.inviteeEmail == request.auth.token.email);
+      allow delete: if isSignedIn() && isHomeOwner(resource.data.homeId);
+    }
+
+    // Deny everything else by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

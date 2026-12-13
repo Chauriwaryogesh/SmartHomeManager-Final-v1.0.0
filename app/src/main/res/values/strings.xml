@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Smart Home Manager</string>
+    <string name="default_web_client_id">REPLACE_WITH_WEB_CLIENT_ID.apps.googleusercontent.com</string>
+
+    <!-- Welcome & Auth -->
+    <string name="welcome_headline">Manage Every Detail of Your Home</string>
+    <string name="welcome_subtitle">Track assets, electricity meters, appliances, maintenance schedules, repairs, tasks, expenses, and documents in one secure workspace.</string>
+    <string name="action_get_started">Create Account</string>
+    <string name="action_sign_in">Sign In</string>
+    <string name="action_google_sign_in">Continue with Google</string>
+    <string name="action_forgot_password">Forgot Password?</string>
+    <string name="action_create_account">New here? Create an account</string>
+    <string name="action_already_have_account">Already have an account? Sign In</string>
+    <string name="action_send_reset">Send Reset Link</string>
+    <string name="action_back_to_login">Back to Sign In</string>
+    <string name="action_complete_setup">Save &amp; Continue</string>
+    <string name="action_skip_for_now">Skip for Now</string>
+
+    <string name="hint_full_name">Full Name</string>
+    <string name="hint_email">Email Address</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_confirm_password">Confirm Password</string>
+    <string name="hint_phone">Phone Number (Optional)</string>
+    <string name="hint_current_password">Current Password</string>
+    <string name="hint_new_password">New Password</string>
+    <string name="hint_current_password_optional_google">Current password (leave blank for Google accounts)</string>
+
+    <string name="accept_terms_label">I accept the Privacy Policy and Terms of Service</string>
+    <string name="view_privacy_terms">View Privacy Policy &amp; Terms</string>
+    <string name="privacy_terms_title">Privacy Policy &amp; Terms of Service</string>
+    <string name="privacy_terms_summary">Smart Home Manager stores your household records securely in Google Cloud Firestore and Firebase Storage, isolated per home using role-based security rules. Analytics collection is opt-in and can be disabled anytime in Settings.</string>
+
+    <!-- Bottom Nav -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_assets">Assets</string>
+    <string name="nav_tasks">Tasks</string>
+    <string name="nav_more">More</string>
+    <string name="nav_profile">User Profile</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Dashboard -->
+    <string name="welcome_user_format">Hello, %1$s</string>
+    <string name="status_online">Online</string>
+    <string name="status_offline">Offline</string>
+    <string name="sync_status_synced">Synced</string>
+    <string name="sync_status_pending_format">Pending Sync (%1$d)</string>
+    <string name="verify_email_title">Verify Your Email</string>
+    <string name="verify_email_body">Verify your email address to secure your account and receive household notifications.</string>
+    <string name="action_resend_email">Resend Email</string>
+    <string name="action_check_verified">I've Verified</string>
+    <string name="verification_email_sent">Verification email sent. Check your inbox.</string>
+    <string name="dashboard_phase1_card_title">Phase 1 Foundation Active</string>
+    <string name="dashboard_phase1_card_body">Authentication, profile sync, Room offline queue, and Firebase security rules are active. Multi-home setup unlocks in Phase 2.</string>
+    <string name="action_manage_profile">Manage Profile</string>
+
+    <!-- Module Status -->
+    <string name="module_home_title">Multiple Homes &amp; Family</string>
+    <string name="module_home_phase2_desc">Scheduled for Phase 2: create multiple properties, floors, rooms, and invite family members with role-based permissions.</string>
+    <string name="module_assets_title">Home Assets &amp; Inventory</string>
+    <string name="module_assets_phase3_desc">Scheduled for Phase 3: track electronics, furniture, warranties, QR/barcode scans, depreciation, and PDF/CSV exports.</string>
+    <string name="module_tasks_title">Household Tasks &amp; Schedules</string>
+    <string name="module_tasks_phase7_desc">Scheduled for Phase 7: assign recurring daily, weekly, and monthly household tasks to family and staff.</string>
+
+    <!-- More & Profile & Settings -->
+    <string name="action_change_photo">Change Photo</string>
+    <string name="action_save_profile">Save Changes</string>
+    <string name="action_change_password">Change Password</string>
+    <string name="action_update">Update</string>
+    <string name="action_delete_account">Delete Account</string>
+    <string name="action_logout">Sign Out</string>
+    <string name="profile_updated">Profile updated successfully.</string>
+    <string name="password_changed_success">Password updated successfully.</string>
+    <string name="logout_confirm_title">Sign Out</string>
+    <string name="logout_confirm_message">Are you sure you want to sign out? Local cached data on this device will be cleared.</string>
+    <string name="delete_account_title">Delete Account Permanently</string>
+    <string name="delete_account_warning">This permanently deletes your user profile and authentication account. This action cannot be undone.</string>
+
+    <string name="settings_theme_title">Appearance</string>
+    <string name="theme_system">Follow System</string>
+    <string name="theme_light">Light Mode</string>
+    <string name="theme_dark">Dark Mode</string>
+    <string name="settings_privacy_title">Privacy &amp; Telemetry</string>
+    <string name="settings_analytics_label">Share anonymous diagnostics and analytics</string>
+
+    <!-- Phase 2: Multi-Home & Family -->
+    <string name="no_active_home_title">No Home Selected</string>
+    <string name="no_active_home_subtitle">Create your first home or accept a family invitation to begin managing your household.</string>
+    <string name="action_manage_homes">Manage Homes</string>
+    <string name="nav_add_edit_home">Add / Edit Home</string>
+    <string name="nav_home_detail">Home Details</string>
+    <string name="nav_floors_rooms">Floors &amp; Rooms</string>
+    <string name="nav_family_members">Family &amp; Members</string>
+    <string name="nav_activity_logs">Activity History</string>
+
+    <string name="home_stats_format">%1$d Floors • %2$d Rooms</string>
+    <string name="switched_home_format">Active home switched to %1$s</string>
+    <string name="badge_active">Active</string>
+    <string name="badge_archived">Archived</string>
+    <string name="action_set_active">Switch</string>
+    <string name="empty_homes_message">No homes added yet. Tap + to create your first home.</string>
+    <string name="pending_invitations_header">Pending Invitations</string>
+    <string name="action_accept">Accept</string>
+    <string name="action_decline">Decline</string>
+
+    <string name="hint_home_name">Home Name (e.g. Pune Apartment)</string>
+    <string name="hint_address">Street Address</string>
+    <string name="hint_city">City</string>
+    <string name="hint_state">State</string>
+    <string name="hint_pin_code">PIN / Postal Code</string>
+    <string name="hint_country">Country</string>
+    <string name="hint_floors_count">Number of Floors</string>
+    <string name="hint_rooms_count">Number of Rooms</string>
+    <string name="hint_construction_year">Construction Year (Optional)</string>
+    <string name="hint_carpet_area">Carpet Area sq.ft (Optional)</string>
+    <string name="hint_electricity_info">Electricity Connection Info (Optional)</string>
+    <string name="action_pick_home_image">Add / Change Cover Photo</string>
+    <string name="action_save_home">Save Home</string>
+
+    <string name="action_edit_home">Edit Home</string>
+    <string name="action_archive_home">Archive Home</string>
+    <string name="action_restore_home">Restore Home</string>
+    <string name="action_delete_home">Delete Home</string>
+    <string name="delete_home_title">Delete Home Permanently?</string>
+    <string name="delete_home_warning">This removes the home record and local cached floors, rooms, and activity logs. Consider Archiving instead to preserve history.</string>
+
+    <string name="section_floors">Floors</string>
+    <string name="section_rooms">Rooms</string>
+    <string name="action_add_floor">Add Floor</string>
+    <string name="action_add_room">Add Room</string>
+    <string name="action_add">Add</string>
+    <string name="hint_floor_name">Floor Name (e.g. Ground Floor)</string>
+    <string name="hint_floor_number">Floor Number (0, 1, 2...)</string>
+    <string name="hint_room_name">Room Name (e.g. Master Bedroom)</string>
+
+    <string name="action_invite_member">Invite Member</string>
+    <string name="action_send_invite">Send Invite</string>
+    <string name="action_remove_member">Remove Member</string>
+    <string name="invitation_sent">Invitation sent successfully.</string>
+    <string name="member_updated">Member permissions updated.</string>
+    <string name="empty_activity_logs">No activity logged for this home yet.</string>
+
+
+    <!-- Phases 3-10: Assets, Electricity, Operations, Reports, Notifications -->
+    <string name="select_home_first">Please create or select an active home first.</string>
+    <string name="action_share_report">Share Report</string>
+    <string name="nav_add_edit_asset">Add / Edit Asset</string>
+    <string name="nav_electricity">Electricity &amp; Bills</string>
+    <string name="nav_appliances">Appliances</string>
+    <string name="nav_maintenance">Maintenance</string>
+    <string name="nav_repairs">Repairs &amp; Service</string>
+    <string name="nav_expenses">Home Expenses</string>
+    <string name="nav_documents">Document Repository</string>
+    <string name="nav_reports">Reports &amp; Analytics</string>
+    <string name="nav_notifications">Notification Center</string>
+
+    <string name="hint_search_assets">Search assets by name, brand, category, or serial...</string>
+    <string name="empty_assets_message">No assets recorded for this home yet. Tap + to add one.</string>
+    <string name="empty_tasks_message">No household tasks scheduled yet. Tap + to create a task.</string>
+    <string name="electricity_no_readings_yet">Record meter readings to generate slab-based bill estimates.</string>
+    <string name="action_export_csv">Export CSV</string>
+    <string name="action_export_pdf">Export PDF</string>
+    <string name="action_add_meter">Add Meter</string>
+    <string name="action_add_reading">Add Reading</string>
+    <string name="action_add_bill">Add Bill</string>
+    <string name="action_save_asset">Save Asset</string>
+    <string name="action_delete_asset">Delete Asset</string>
+
+</resources>

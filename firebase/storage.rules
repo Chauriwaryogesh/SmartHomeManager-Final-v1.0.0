@@ -1,0 +1,51 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.uid != null;
+    }
+
+    function isValidImage() {
+      return request.resource.contentType.matches('image/(jpeg|png|webp)')
+        && request.resource.size <= 5 * 1024 * 1024;
+    }
+
+    function isValidDocument() {
+      return (request.resource.contentType.matches('image/(jpeg|png|webp)')
+              || request.resource.contentType == 'application/pdf')
+        && request.resource.size <= 15 * 1024 * 1024;
+    }
+
+    function isHomeMember(homeId) {
+      return isSignedIn()
+        && firestore.exists(/databases/(default)/documents/homes/$(homeId)/members/$(request.auth.uid))
+        && firestore.get(/databases/(default)/documents/homes/$(homeId)/members/$(request.auth.uid)).data.invitationStatus == 'ACCEPTED';
+    }
+
+    function canUploadToHome(homeId) {
+      return isHomeMember(homeId)
+        && (firestore.get(/databases/(default)/documents/homes/$(homeId)/members/$(request.auth.uid)).data.role == 'OWNER'
+            || firestore.get(/databases/(default)/documents/homes/$(homeId)/members/$(request.auth.uid)).data.permissions.canUploadDocuments == true);
+    }
+
+    // User profile avatars
+    match /users/{userId}/profile/{fileName} {
+      allow read: if isSignedIn() && request.auth.uid == userId;
+      allow write: if isSignedIn() && request.auth.uid == userId && isValidImage();
+      allow delete: if isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Home-scoped files (assets, bills, receipts, manuals, repairs)
+    match /homes/{homeId}/{category}/{fileName} {
+      allow read: if isHomeMember(homeId);
+      allow write: if canUploadToHome(homeId) && isValidDocument();
+      allow delete: if isHomeMember(homeId)
+        && firestore.get(/databases/(default)/documents/homes/$(homeId)/members/$(request.auth.uid)).data.role == 'OWNER';
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main_nav_graph"
+    app:startDestination="@id/nav_dashboard">
+
+    <fragment
+        android:id="@+id/nav_dashboard"
+        android:name="com.smarthomemanager.app.presentation.dashboard.DashboardFragment"
+        android:label="@string/nav_dashboard">
+        <action android:id="@+id/action_dashboard_to_profile" app:destination="@id/profileFragment" />
+        <action android:id="@+id/action_dashboard_to_electricity" app:destination="@id/electricityFragment" />
+        <action android:id="@+id/action_dashboard_to_reports" app:destination="@id/reportsFragment" />
+        <action android:id="@+id/action_dashboard_to_notifications" app:destination="@id/notificationCenterFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_home"
+        android:name="com.smarthomemanager.app.presentation.home.HomeFragment"
+        android:label="@string/nav_home">
+        <action android:id="@+id/action_home_to_add_edit_home" app:destination="@id/addEditHomeFragment" />
+        <action android:id="@+id/action_home_to_home_detail" app:destination="@id/homeDetailFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/addEditHomeFragment" android:name="com.smarthomemanager.app.presentation.home.AddEditHomeFragment" android:label="@string/nav_add_edit_home" />
+
+    <fragment
+        android:id="@+id/homeDetailFragment"
+        android:name="com.smarthomemanager.app.presentation.home.HomeDetailFragment"
+        android:label="@string/nav_home_detail">
+        <action android:id="@+id/action_home_detail_to_add_edit_home" app:destination="@id/addEditHomeFragment" />
+        <action android:id="@+id/action_home_detail_to_floors_rooms" app:destination="@id/floorRoomFragment" />
+        <action android:id="@+id/action_home_detail_to_family_members" app:destination="@id/familyMembersFragment" />
+        <action android:id="@+id/action_home_detail_to_activity_logs" app:destination="@id/activityLogFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/floorRoomFragment" android:name="com.smarthomemanager.app.presentation.home.FloorRoomFragment" android:label="@string/nav_floors_rooms" />
+    <fragment android:id="@+id/familyMembersFragment" android:name="com.smarthomemanager.app.presentation.home.FamilyMembersFragment" android:label="@string/nav_family_members" />
+    <fragment android:id="@+id/activityLogFragment" android:name="com.smarthomemanager.app.presentation.home.ActivityLogFragment" android:label="@string/nav_activity_logs" />
+
+    <fragment
+        android:id="@+id/nav_assets"
+        android:name="com.smarthomemanager.app.presentation.assets.AssetsFragment"
+        android:label="@string/nav_assets">
+        <action android:id="@+id/action_assets_to_add_edit_asset" app:destination="@id/addEditAssetFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/addEditAssetFragment" android:name="com.smarthomemanager.app.presentation.assets.AddEditAssetFragment" android:label="@string/nav_add_edit_asset" />
+
+    <fragment android:id="@+id/nav_tasks" android:name="com.smarthomemanager.app.presentation.tasks.TasksFragment" android:label="@string/nav_tasks" />
+
+    <fragment
+        android:id="@+id/nav_more"
+        android:name="com.smarthomemanager.app.presentation.more.MoreFragment"
+        android:label="@string/nav_more">
+        <action android:id="@+id/action_more_to_electricity" app:destination="@id/electricityFragment" />
+        <action android:id="@+id/action_more_to_appliances" app:destination="@id/appliancesFragment" />
+        <action android:id="@+id/action_more_to_maintenance" app:destination="@id/maintenanceFragment" />
+        <action android:id="@+id/action_more_to_repairs" app:destination="@id/repairsFragment" />
+        <action android:id="@+id/action_more_to_expenses" app:destination="@id/expensesFragment" />
+        <action android:id="@+id/action_more_to_documents" app:destination="@id/documentsFragment" />
+        <action android:id="@+id/action_more_to_reports" app:destination="@id/reportsFragment" />
+        <action android:id="@+id/action_more_to_notifications" app:destination="@id/notificationCenterFragment" />
+        <action android:id="@+id/action_more_to_profile" app:destination="@id/profileFragment" />
+        <action android:id="@+id/action_more_to_settings" app:destination="@id/settingsFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/electricityFragment" android:name="com.smarthomemanager.app.presentation.electricity.ElectricityFragment" android:label="@string/nav_electricity" />
+    <fragment android:id="@+id/appliancesFragment" android:name="com.smarthomemanager.app.presentation.operations.AppliancesFragment" android:label="@string/nav_appliances" />
+    <fragment android:id="@+id/maintenanceFragment" android:name="com.smarthomemanager.app.presentation.operations.MaintenanceFragment" android:label="@string/nav_maintenance" />
+    <fragment android:id="@+id/repairsFragment" android:name="com.smarthomemanager.app.presentation.operations.RepairsFragment" android:label="@string/nav_repairs" />
+    <fragment android:id="@+id/expensesFragment" android:name="com.smarthomemanager.app.presentation.operations.ExpensesFragment" android:label="@string/nav_expenses" />
+    <fragment android:id="@+id/documentsFragment" android:name="com.smarthomemanager.app.presentation.operations.DocumentsFragment" android:label="@string/nav_documents" />
+    <fragment android:id="@+id/reportsFragment" android:name="com.smarthomemanager.app.presentation.operations.ReportsFragment" android:label="@string/nav_reports" />
+    <fragment android:id="@+id/notificationCenterFragment" android:name="com.smarthomemanager.app.presentation.operations.NotificationCenterFragment" android:label="@string/nav_notifications" />
+    <fragment android:id="@+id/profileFragment" android:name="com.smarthomemanager.app.presentation.profile.ProfileFragment" android:label="@string/nav_profile" />
+    <fragment android:id="@+id/settingsFragment" android:name="com.smarthomemanager.app.presentation.settings.SettingsFragment" android:label="@string/nav_settings" />
+</navigation>

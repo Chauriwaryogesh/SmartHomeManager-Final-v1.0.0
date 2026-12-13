@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="@dimen/spacing_md">
+        <TextView android:id="@+id/tv_asset_summary" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.Material3.TitleMedium" />
+
+        <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm" android:hint="@string/hint_search_assets">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/et_search_assets" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/spacing_sm" android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton android:id="@+id/btn_export_csv" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/action_export_csv" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btn_export_pdf" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/spacing_sm" android:text="@string/action_export_pdf" />
+        </LinearLayout>
+
+        <TextView android:id="@+id/tv_empty_assets" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:padding="@dimen/spacing_lg" android:text="@string/empty_assets_message" android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_assets" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="@dimen/spacing_sm" android:layout_weight="1" />
+    </LinearLayout>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton android:id="@+id/fab_add_asset" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|end" android:layout_margin="@dimen/spacing_md" android:contentDescription="@string/nav_add_edit_asset" app:srcCompat="@drawable/ic_add" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
